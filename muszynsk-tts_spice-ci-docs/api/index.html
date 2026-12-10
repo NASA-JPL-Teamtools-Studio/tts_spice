@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>API reference - tts_spice</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API reference";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="api/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_spice
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">API reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#furnish">furnish</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish">furnish</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.KernelRegistry">KernelRegistry</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_spice.furnish.KernelRegistry.get_body_kernels">get_body_kernels</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_spice.furnish.KernelRegistry.get_kernel_path">get_kernel_path</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tts_spice.furnish.KernelRegistry.get_standard_kernels">get_standard_kernels</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.KernelType">KernelType</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.clear_kernels">clear_kernels</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.furnish_kernel">furnish_kernel</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.furnish_kernels">furnish_kernels</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.leap_seconds">leap_seconds</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.mission_kernels">mission_kernels</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.planetary_constants">planetary_constants</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.planetary_ephemerides">planetary_ephemerides</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.furnish.rotation_kernels">rotation_kernels</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#utils">utils</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils">utils</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.kclear">kclear</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.oco2_quaternion_to_spice">oco2_quaternion_to_spice</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.q2m">q2m</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.spkpos">spkpos</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.str2et">str2et</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.target_body_axis_angle">target_body_axis_angle</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tts_spice.utils.target_body_axis_angles">target_body_axis_angles</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_spice</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">API reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api-reference">API reference</h1>
+<h2 id="furnish">furnish</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_spice.furnish"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_spice.furnish.KernelRegistry" class="doc doc-heading">
+            <code>KernelRegistry</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Registry of available SPICE kernels organized by type and body.</p>
+<p>This class acts as a catalog, mapping abstract requests (e.g., "Earth orientation")
+to concrete filenames located in the SPICE_BASE directory.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_spice.furnish.KernelRegistry.get_body_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_body_kernels</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">kernel_type</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get paths to all kernels for a specific body, optionally filtered by type.</p>
+<p>Args:
+    body: The name of the celestial body (e.g., 'earth', 'moon'). Case-insensitive.
+    kernel_type: If provided, only returns kernels of this specific type.
+                 If None, returns all known kernels for that body.</p>
+<p>Returns:
+    List[Path]: A list of full paths to the matching kernels.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_spice.furnish.KernelRegistry.get_kernel_path" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_kernel_path</span><span class="p">(</span><span class="n">kernel_name</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get the absolute path to a kernel file.</p>
+<p>Args:
+    kernel_name: The filename of the kernel (e.g., "de430.bsp").</p>
+<p>Returns:
+    Path: The full PosixPath to the kernel file.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tts_spice.furnish.KernelRegistry.get_standard_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_standard_kernels</span><span class="p">(</span><span class="n">kernel_type</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get paths to all standard kernels of a specific type.</p>
+<p>Standard kernels are those used for general solar system calculations,
+such as generic planetary ephemerides (DE4xx) or leap seconds (LSK).</p>
+<p>Args:
+    kernel_type: The category of kernel requested.</p>
+<p>Returns:
+    List[Path]: A list of full paths to the matching kernels.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tts_spice.furnish.KernelType" class="doc doc-heading">
+            <code>KernelType</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="enum.Enum">Enum</span></code></p>
+
+
+
+        <p>Enumeration of different types of SPICE kernels.</p>
+<p>These abbreviations correspond to the standard NAIF SPICE kernel types:
+- LSK: Leap Seconds Kernel (time conversion)
+- SPK: Spacecraft Planet Kernel (ephemeris/positions)
+- PCK: Planetary Constants Kernel (body size, shape, orientation)
+- IK:  Instrument Kernel (field-of-view, mounting alignment)
+- FK:  Frames Kernel (reference frame definitions)
+- EK:  Events Kernel (mission events)
+- SCLK: Spacecraft Clock Kernel (time correlation)
+- DSK: Digital Shape Kernel (topography)
+- MK:  Meta-Kernel (lists other kernels to load)</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.clear_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">clear_kernels</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Unload all SPICE kernels from the CSPICE runtime.</p>
+<p>This wraps <code>spiceypy.kclear()</code>. It resets the internal kernel pool
+and clears the local <code>_LOADED_KERNELS</code> tracking set.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.furnish_kernel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">furnish_kernel</span><span class="p">(</span><span class="n">kernel_path</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load a single SPICE kernel into the CSPICE runtime.</p>
+<p>This function wraps <code>spiceypy.furnsh()</code> with tracking to prevent 
+duplicate loads and error handling for missing files.</p>
+<p>Args:
+    kernel_path: The full path to the kernel file.</p>
+<p>Raises:
+    FileNotFoundError: If the kernel file does not exist.
+    Exception: If SPICE fails to load the kernel (e.g., corrupt file).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.furnish_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">furnish_kernels</span><span class="p">(</span><span class="n">kernel_paths</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load a list of SPICE kernels.</p>
+<p>Args:
+    kernel_paths: A list of paths to kernel files to load.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.leap_seconds" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">leap_seconds</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load the standard Leap Seconds Kernel (LSK).</p>
+<p>This is required for converting between UTC and Ephemeris Time (ET/TDB).
+Without this, time conversions will fail.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.mission_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">mission_kernels</span><span class="p">(</span><span class="n">mission_name</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load SPICE kernels for a specific space mission.</p>
+<p>This attempts to locate a directory in <code>kernels/missions/{mission_name}</code>.
+It prioritizes loading a meta-kernel (*.tm) if one exists. If not, it falls
+back to loading all kernel files in that directory matching the glob <code>*.????</code>.</p>
+<p>Args:
+    mission_name: The name of the mission subdirectory (e.g., 'cassini', 'juno').</p>
+<p>Raises:
+    FileNotFoundError: If the mission directory does not exist.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.planetary_constants" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">planetary_constants</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load standard Planetary Constants Kernels (PCK).</p>
+<p>These text kernels (e.g., pck00010.tpc) define the size, shape (radii),
+and orientation models for planets and satellites.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.planetary_ephemerides" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">planetary_ephemerides</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load standard Planetary Ephemeris Kernels (SPK).</p>
+<p>These kernels (e.g., DE430, DE440) contain the positions and velocities
+of major solar system bodies (sun, planets, moon) relative to the 
+solar system barycenter.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.furnish.rotation_kernels" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">rotation_kernels</span><span class="p">(</span><span class="n">bodies</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load high-precision rotation kernels for specified bodies.</p>
+<p>These are typically binary PCK files that provide more accurate 
+orientation data than the generic text PCK files.</p>
+<p>Args:
+    bodies: A single body name (str) or list of names (List[str]).</p>
+<p>Raises:
+    ValueError: If a requested body does not have rotation kernels registered.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="utils">utils</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tts_spice.utils"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.kclear" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">kclear</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Unload all SPICE kernels.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.oco2_quaternion_to_spice" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">oco2_quaternion_to_spice</span><span class="p">(</span><span class="n">quaternion</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Convert an OCO-2 <code>[x, y, z, w]</code> quaternion to SPICE order.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.q2m" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">q2m</span><span class="p">(</span><span class="n">q</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Convert a SPICE quaternion [q1, q2, q3, q0] to a rotation matrix.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.spkpos" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">spkpos</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">et</span><span class="p">,</span> <span class="n">frame</span><span class="o">=</span><span class="s1">'J2000'</span><span class="p">,</span> <span class="n">observer</span><span class="o">=</span><span class="s1">'NONE'</span><span class="p">,</span> <span class="n">abcorr</span><span class="o">=</span><span class="s1">'NONE'</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get the position of a target relative to an observer at a given ET.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.str2et" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">str2et</span><span class="p">(</span><span class="n">time_str</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Convert a UTC time string to Ephemeris Time (ET).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.target_body_axis_angle" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">target_body_axis_angle</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">utc</span><span class="p">,</span> <span class="n">quaternion</span><span class="p">,</span> <span class="n">latitude_deg</span><span class="p">,</span> <span class="n">longitude_deg</span><span class="p">,</span> <span class="n">altitude_km</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">body_axis</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">earth_frame</span><span class="o">=</span><span class="s1">'IAU_EARTH'</span><span class="p">,</span> <span class="n">inertial_frame</span><span class="o">=</span><span class="s1">'J2000'</span><span class="p">,</span> <span class="n">observer</span><span class="o">=</span><span class="s1">'EARTH'</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the angle from a body-frame axis to a SPICE target in degrees.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tts_spice.utils.target_body_axis_angles" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">target_body_axis_angles</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">ets</span><span class="p">,</span> <span class="n">quaternions</span><span class="p">,</span> <span class="n">latitudes_deg</span><span class="p">,</span> <span class="n">longitudes_deg</span><span class="p">,</span> <span class="n">altitudes_km</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">body_axis</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">earth_frame</span><span class="o">=</span><span class="s1">'IAU_EARTH'</span><span class="p">,</span> <span class="n">inertial_frame</span><span class="o">=</span><span class="s1">'J2000'</span><span class="p">,</span> <span class="n">observer</span><span class="o">=</span><span class="s1">'EARTH'</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return target-to-body-axis angles for a batch of epochs in degrees.</p>
+<p>This keeps the expensive SPK target lookup vectorized and evaluates the
+attitude/frame transforms once per requested sample. Inputs use the
+OCO-2 <code>QInrToBdy</code> quaternion convention and geodetic altitude in km.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_spice/blob/muszynsk/tts_spice-ci-docs/docs/api.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
