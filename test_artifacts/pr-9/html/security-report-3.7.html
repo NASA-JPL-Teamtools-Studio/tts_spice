@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    Bandit Report
+</title>
+
+<style>
+
+html * {
+    font-family: "Arial", sans-serif;
+}
+
+pre {
+    font-family: "Monaco", monospace;
+}
+
+.bordered-box {
+    border: 1px solid black;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    padding-left:1em;
+}
+
+.metrics-box {
+    font-size: 1.1em;
+    line-height: 130%;
+}
+
+.metrics-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: .25em;
+}
+
+.issue-description {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.candidate-issues {
+    margin-left: 2em;
+    border-left: solid 1px; LightGray;
+    padding-left: 5%;
+    margin-top: .2em;
+    margin-bottom: .2em;
+}
+
+.issue-block {
+    border: 1px solid LightGray;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+}
+
+.issue-sev-high {
+    background-color: Pink;
+}
+
+.issue-sev-medium {
+    background-color: NavajoWhite;
+}
+
+.issue-sev-low {
+    background-color: LightCyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="metrics">
+    <div class="metrics-box bordered-box">
+        <div class="metrics-title">
+            Metrics:<br>
+        </div>
+        Total lines of code: <span id="loc">452</span><br>
+        Total lines skipped (#nosec): <span id="nosec">0</span>
+    </div>
+</div>
+
+
+
+
+<br>
+<div id="results">
+    
+<div id="issue-0">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>39<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+38	
+39	    assert calls == [(&#x27;SUN&#x27;, 42.0, &#x27;J2000&#x27;, &#x27;NONE&#x27;, &#x27;-73&#x27;)]
+40	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-1">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>53<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+52	        for p in paths:
+53	            assert p.exists(), f&quot;Standard kernel missing on disk: {p}&quot;
+54	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-2">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>58<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+57	    for p in earth_kernels:
+58	        assert p.exists(), f&quot;Earth kernel missing on disk: {p}&quot;
+59	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-3">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>63<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+62	    lsk = furnish.KernelRegistry.get_standard_kernels(furnish.KernelType.LEAP_SECONDS)
+63	    assert len(lsk) &gt; 0
+64	    assert lsk[0].name == &quot;naif0012.tls&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-4">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>64<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+63	    assert len(lsk) &gt; 0
+64	    assert lsk[0].name == &quot;naif0012.tls&quot;
+65	    assert isinstance(lsk[0], Path)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-5">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>65<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+64	    assert lsk[0].name == &quot;naif0012.tls&quot;
+65	    assert isinstance(lsk[0], Path)
+66	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-6">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>78<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+77	    # 2. Ensure SPICE is empty initially
+78	    assert sp.ktotal(&quot;ALL&quot;) == 0
+79	    
+80	    # 3. Load it
+81	    furnish.furnish_kernel(lsk_path)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-7">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>84<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+83	    # 4. Verify loaded in SPICE runtime
+84	    assert sp.ktotal(&quot;ALL&quot;) == 1
+85	    
+86	    # 5. Verify loaded in module tracking
+87	    assert str(lsk_path) in furnish._LOADED_KERNELS
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-8">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>87<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+86	    # 5. Verify loaded in module tracking
+87	    assert str(lsk_path) in furnish._LOADED_KERNELS
+88	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-9">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>97<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+96	    furnish.furnish_kernel(lsk_path)
+97	    assert sp.ktotal(&quot;ALL&quot;) == 1
+98	    
+99	    # Attempt to load again
+100	    furnish.furnish_kernel(lsk_path)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-10">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>104<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+103	    # but our module specifically prevents the call)
+104	    assert sp.ktotal(&quot;ALL&quot;) == 1
+105	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-11">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+116	    furnish.leap_seconds()
+117	    assert sp.ktotal(&quot;ALL&quot;) &gt; 0
+118	    assert len(furnish._LOADED_KERNELS) &gt; 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-12">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>118<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+117	    assert sp.ktotal(&quot;ALL&quot;) &gt; 0
+118	    assert len(furnish._LOADED_KERNELS) &gt; 0
+119	    
+120	    # Clear
+121	    furnish.clear_kernels()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-13">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>124<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+123	    # Verify empty
+124	    assert sp.ktotal(&quot;ALL&quot;) == 0
+125	    assert len(furnish._LOADED_KERNELS) == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-14">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>125<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+124	    assert sp.ktotal(&quot;ALL&quot;) == 0
+125	    assert len(furnish._LOADED_KERNELS) == 0
+126	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-15">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>134<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+133	    # Check that a text kernel was loaded
+134	    assert sp.ktotal(&quot;TEXT&quot;) &gt;= 1
+135	    
+136	    # Double check the specific file is tracked
+137	    lsk_name = &quot;naif0012.tls&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-16">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>138<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+137	    lsk_name = &quot;naif0012.tls&quot;
+138	    assert any(lsk_name in str(k) for k in furnish._LOADED_KERNELS)
+139	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-17">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>145<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+144	    # Check that an SPK (ephemeris) file was loaded
+145	    assert sp.ktotal(&quot;SPK&quot;) &gt;= 1
+146	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-18">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>153<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+152	    # Depending on the file type (binary or text), it counts as PCK or TEXT
+153	    assert sp.ktotal(&quot;ALL&quot;) &gt;= 1
+154	    
+155	    # Verify the tracking set has the earth file
+156	    assert any(&quot;earth&quot; in str(k).lower() for k in furnish._LOADED_KERNELS)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-19">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>156<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+155	    # Verify the tracking set has the earth file
+156	    assert any(&quot;earth&quot; in str(k).lower() for k in furnish._LOADED_KERNELS)
+157	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-20">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>163<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+162	    
+163	    assert &quot;Rotation kernels not available&quot; in str(e.value)
+164	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-21">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: <a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="src/tts_spice/test/test_furnish.py" target="_blank">src/tts_spice/test/test_furnish.py</a><br>
+    <b>Line number: </b>178<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.7.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+177	    
+178	    assert f&quot;Mission kernels not found for: {fake_mission}&quot; in str(e.value)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
